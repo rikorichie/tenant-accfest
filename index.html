@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Tenant ACCFEST Radyavera 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&family=Montserrat:wght@400;500;700&display=swap">
+<style>
+:root{
+  --sky1:#a9c4ea;--sky2:#dcecf7;--cream:#fdfbe3;--ink:#16213e;--muted:#4b587c;
+  --lime:#a8e05f;--yellow:#f7df5c;--pink:#ff7aa8;--booked:#c3c8d6;--line:#16213e;
+  --disp:"Antonio","Oswald","Arial Narrow",Impact,sans-serif;--body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky1:#1c2a4d;--sky2:#26385f;--cream:#2b3558;--ink:#f4f6ff;--muted:#b4bddb;--booked:#4d5675;--line:#f4f6ff}}
+:root[data-theme="dark"]{--sky1:#1c2a4d;--sky2:#26385f;--cream:#2b3558;--ink:#f4f6ff;--muted:#b4bddb;--booked:#4d5675;--line:#f4f6ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden;
+  background:linear-gradient(160deg,var(--sky1),var(--sky2) 60%,var(--sky1)) fixed}
+.flower{position:fixed;border-radius:50%;filter:blur(14px);opacity:.75;pointer-events:none;z-index:0}
+.f1{width:150px;height:150px;left:-50px;top:30%;background:radial-gradient(circle,var(--pink),transparent 70%)}
+.f2{width:130px;height:130px;right:-40px;top:8%;background:radial-gradient(circle,var(--yellow),transparent 70%)}
+.f3{width:170px;height:170px;right:-60px;bottom:6%;background:radial-gradient(circle,var(--lime),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;border-left:3px solid var(--line);padding-left:8px;line-height:1.3}
+.hero{padding:44px 0 18px}
+.rule{width:140px;height:2px;background:var(--line);margin:0 0 14px}
+h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,10vw,5.6rem);line-height:.95;margin:0}
+.hero h2{font-family:var(--body);font-weight:500;font-size:clamp(1rem,2.6vw,1.3rem);margin:14px 0 0}
+.hero p{max-width:560px;margin:12px 0 0;color:var(--muted);font-size:.92rem}
+h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.7rem;margin:0 0 4px;letter-spacing:.02em}
+.sub{margin:0 0 16px;color:var(--muted);font-size:.85rem}
+.card{background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.entrance{text-align:center;font-size:.7rem;letter-spacing:.3em;font-weight:700;padding:8px;margin-bottom:18px;border:1.5px dashed var(--line);border-radius:10px}
+.row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.tenant{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 4px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--lime);color:#16213e;font-weight:700;transition:transform .15s,box-shadow .15s}
+.tenant:hover:not(.booked){transform:translateY(-4px);box-shadow:0 5px 0 var(--line)}
+.tenant:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tenant .ico{display:block;font-size:1.5rem}
+.tenant .no{display:block;font-family:var(--disp);font-size:1.15rem;letter-spacing:.04em}
+.tenant .st{display:block;font-size:.6rem;font-weight:500;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.tenant.selected{background:var(--yellow);transform:translateY(-4px);box-shadow:0 5px 0 var(--line)}
+.tenant.booked{background:var(--booked);color:var(--ink);cursor:not-allowed;border-style:dashed}
+.tenant.booked .ico{filter:grayscale(1);opacity:.6}
+.legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-size:.8rem}
+.legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--cream)}
+th{background:var(--lime);color:#16213e;font-weight:700}
+th,td{border:1.5px solid var(--line);padding:9px 10px;text-align:left}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sum{list-style:none;margin:0 0 10px;padding:0}
+.sum li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.empty{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.total b{font-family:var(--disp);font-weight:400;font-size:1.7rem}
+label{display:block;font-size:.8rem;font-weight:700;margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#16213e;font:inherit}
+input:focus{outline:3px solid var(--yellow)}
+.btn{margin-top:16px;width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;background:var(--pink);color:#16213e;font:700 1rem var(--body);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:12px;font-size:.78rem}
+.msg{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.85rem;border:1.5px solid var(--line)}
+.msg.ok{display:block;background:var(--lime);color:#16213e}
+.msg.err{display:block;background:#ffd3d3;color:#5a1010}
+footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
+@media(max-width:720px){.row{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div>
+<div class="wrap">
+  <div class="top"><span>Himpunan Mahasiswa S1 Akuntansi<br>Ikopin University</span></div>
+
+  <header class="hero">
+    <div class="rule"></div>
+    <h1>Open Tenant<br>Radyavera</h1>
+    <h2>Accounting Festival 2026 · Seminar Nasional</h2>
+    <p>Pilih booth kamu seperti pilih kursi bioskop. Klik nomor tenant yang masih hijau, isi data, lalu booking.</p>
+  </header>
+
+  <section class="card">
+    <h3>Denah Tenant</h3>
+    <p class="sub">8 slot tersedia. Tenant yang sudah dibooking langsung berubah.</p>
+    <div class="entrance">PINTU MASUK · AREA SEMINAR</div>
+    <div class="row" id="row"></div>
+    <div class="legend">
+      <span><i style="background:var(--lime)"></i>Tersedia</span>
+      <span><i style="background:var(--yellow)"></i>Dipilih</span>
+      <span><i style="background:var(--booked);border-style:dashed"></i>Sudah dibooking</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Kenapa Buka Tenant?</h3>
+    <p class="sub">Data dari proposal ACCFEST 2026</p>
+    <div class="scroll"><table>
+      <tr><th>Keterangan</th><th>Estimasi</th></tr>
+      <tr><td>Total peserta seluruh rangkaian</td><td>400 orang</td></tr>
+      <tr><td>Peserta Seminar</td><td>150 – 200 orang</td></tr>
+      <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td>1.400 followers</td></tr>
+      <tr><td>Rata-rata jangkauan per konten</td><td>3.000 viewers</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card grid2">
+    <div>
+      <h3>Ringkasan</h3>
+      <p class="sub">Tenant yang kamu pilih</p>
+      <ul class="sum" id="sum"></ul>
+      <div class="total"><span>Total</span><b id="total">Rp 0</b></div>
+    </div>
+    <div>
+      <h3>Data Pemesan</h3>
+      <p class="sub">Isi lengkap supaya panitia mudah menghubungi</p>
+      <label for="nama">Nama brand / usaha</label>
+      <input id="nama" placeholder="Contoh: Kopi Senja">
+      <label for="wa">Nomor WhatsApp</label>
+      <input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx">
+      <button class="btn" id="go" disabled>Booking Sekarang</button>
+      <div class="msg" id="msg"></div>
+      <button class="link" id="reset">Reset semua booking</button>
+    </div>
+  </section>
+
+  <footer>Instagram @accfestikopin · @himakaikopin_<br>Fakultas Ekonomi dan Bisnis, Ikopin University</footer>
+</div>
+
+<script>
+const PRICE = 100000, KEY = "tenant-radyavera-v2";
+const icons = ["☕","🍜","🧁","👕","📚","🎨","💻","🌿"];
+const initial = {};
+let booked = load(), selected = new Set();
+
+function load(){
+  try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
+  return {...initial};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(booked)); }catch(e){} }
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+function render(){
+  const row = $("row"); row.innerHTML = "";
+  for(let i=1;i<=8;i++){
+    const isBooked = booked[i] !== undefined;
+    const b = document.createElement("button");
+    b.className = "tenant" + (isBooked ? " booked" : "") + (selected.has(i) ? " selected" : "");
+    b.disabled = isBooked;
+    b.setAttribute("aria-label", "Tenant " + i + (isBooked ? ", sudah dibooking" : ", tersedia"));
+    b.innerHTML = '<span class="ico">' + icons[i-1] + '</span><span class="no">T' + i + '</span><span class="st">' + (isBooked ? esc(booked[i]) : selected.has(i) ? "Dipilih" : "Kosong") + '</span>';
+    b.onclick = () => { selected.has(i) ? selected.delete(i) : selected.add(i); render(); };
+    row.appendChild(b);
+  }
+  const list = [...selected].sort((a,b)=>a-b);
+  $("sum").innerHTML = list.length ? list.map(n => "<li><span>Tenant " + n + "</span><span>" + rp(PRICE) + "</span></li>").join("") : '<li class="empty">Belum ada tenant dipilih</li>';
+  $("total").textContent = rp(list.length * PRICE);
+  $("go").disabled = !list.length;
+}
+function show(t, c){ const m = $("msg"); m.textContent = t; m.className = "msg " + c; }
+
+$("go").onclick = () => {
+  const nama = $("nama").value.trim(), wa = $("wa").value.trim();
+  if(!nama || !/^[0-9+]{9,15}$/.test(wa)){ show("Isi nama brand dan nomor WhatsApp yang benar ya.", "err"); return; }
+  const list = [...selected].sort((a,b)=>a-b);
+  list.forEach(n => booked[n] = nama);
+  save(); selected.clear(); render();
+  show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok");
+};
+$("reset").onclick = () => { booked = {...initial}; selected.clear(); save(); render(); show("Semua booking sudah direset.", "ok"); };
+render();
+</script>
+</body>
+</html>
