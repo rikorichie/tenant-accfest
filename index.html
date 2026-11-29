@@ -132,7 +132,9 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
 const PRICE = 100000, KEY = "tenant-radyavera-v2";
 const icons = ["☕","🍜","🧁","👕","📚","🎨","💻","🌿"];
 const initial = {};
-let booked = load(), selected = new Set();
+// Tempel URL Web App dari Google Apps Script di antara tanda kutip ini
+const API_URL = "https://script.google.com/macros/s/AKfycbx1I8QeHI4xyB2ojN2tagizrbDq01IGUxZXk_bwDPVFdk2d4wmBCR06or_olEGmXo04/exec";
+let booked = API_URL ? {} : load(), selected = new Set();
 
 function load(){
   try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
@@ -162,15 +164,39 @@ function render(){
 }
 function show(t, c){ const m = $("msg"); m.textContent = t; m.className = "msg " + c; }
 
-$("go").onclick = () => {
+$("go").onclick = async () => {
   const nama = $("nama").value.trim(), wa = $("wa").value.trim();
   if(!nama || !/^[0-9+]{9,15}$/.test(wa)){ show("Isi nama brand dan nomor WhatsApp yang benar ya.", "err"); return; }
   const list = [...selected].sort((a,b)=>a-b);
+  if(API_URL){
+    $("go").disabled = true; show("Memproses booking...", "ok");
+    try{
+      const r = await fetch(API_URL, {method:"POST", body: JSON.stringify({tenants:list, nama, wa})});
+      const d = await r.json();
+      if(d.booked) booked = d.booked;
+      if(!d.ok){
+        (d.clash || []).forEach(n => selected.delete(n));
+        render();
+        show(d.error || ("Maaf, tenant " + (d.clash||[]).join(", ") + " baru saja dibooking orang lain. Silakan pilih yang lain."), "err");
+        return;
+      }
+      selected.clear(); render();
+      show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok");
+    }catch(e){ render(); show("Koneksi bermasalah, coba lagi sebentar.", "err"); }
+    return;
+  }
   list.forEach(n => booked[n] = nama);
   save(); selected.clear(); render();
   show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok");
 };
+async function refresh(){
+  try{
+    const d = await (await fetch(API_URL)).json();
+    if(d.ok){ booked = d.booked; [...selected].forEach(n => { if(booked[n] !== undefined) selected.delete(n); }); render(); }
+  }catch(e){}
+}
 $("reset").onclick = () => { booked = {...initial}; selected.clear(); save(); render(); show("Semua booking sudah direset.", "ok"); };
+if(API_URL){ $("reset").style.display = "none"; refresh(); setInterval(refresh, 15000); }
 render();
 </script>
 </body>
