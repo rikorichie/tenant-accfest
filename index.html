@@ -33,8 +33,16 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.
 .sub{margin:0 0 16px;color:var(--muted);font-size:.85rem}
 .card{background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
 .entrance{text-align:center;font-size:.7rem;letter-spacing:.3em;font-weight:700;padding:8px;margin-bottom:18px;border:1.5px dashed var(--line);border-radius:10px}
-.row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
-.tenant{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 4px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--lime);color:#16213e;font-weight:700;transition:transform .15s,box-shadow .15s}
+.u{display:grid;grid-template-columns:minmax(0,120px) minmax(90px,1fr) minmax(0,120px);grid-template-areas:"l m r" "b b b";gap:0 14px;justify-content:center;max-width:520px;margin:0 auto}
+.colL{grid-area:l}.colR{grid-area:r}
+.col{display:grid;gap:9px;align-content:start}
+.mid{grid-area:m}
+.bot{grid-area:b;display:flex;justify-content:center;gap:76px;padding:26px 0 16px}
+.bot .tenant{width:108px}
+.tenant.tilt-l{transform:rotate(22deg)}.tenant.tilt-r{transform:rotate(-22deg)}
+.tenant.tilt-l:hover:not(.booked),.tenant.tilt-l.selected{transform:rotate(22deg) translateY(-4px)}
+.tenant.tilt-r:hover:not(.booked),.tenant.tilt-r.selected{transform:rotate(-22deg) translateY(-4px)}
+.tenant{all:unset;display:block;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 4px 9px;border:1.5px solid var(--line);border-radius:12px;background:var(--lime);color:#16213e;font-weight:700;transition:transform .15s,box-shadow .15s}
 .tenant:hover:not(.booked){transform:translateY(-4px);box-shadow:0 5px 0 var(--line)}
 .tenant:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .tenant .ico{display:block;font-size:1.5rem}
@@ -43,6 +51,38 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.
 .tenant.selected{background:var(--yellow);transform:translateY(-4px);box-shadow:0 5px 0 var(--line)}
 .tenant.booked{background:var(--booked);color:var(--ink);cursor:not-allowed;border-style:dashed}
 .tenant.booked .ico{filter:grayscale(1);opacity:.6}
+.pkgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pkg{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--cream)}
+.pkg:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pkg b{display:block;font-family:var(--disp);font-weight:400;font-size:1.25rem;text-transform:uppercase}
+.pkg span{font-size:.85rem;color:var(--muted)}
+.pkg.on{background:var(--lime);box-shadow:0 4px 0 var(--line)}
+.pkg.on span{color:#16213e}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grow{from{scale:0 1}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.1)}}
+@keyframes pop{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes bump{0%{scale:1}40%{scale:1.18}100%{scale:1}}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.flower{animation:float 7s ease-in-out infinite}
+.f2{animation-delay:-2.5s;animation-duration:9s}.f3{animation-delay:-4s;animation-duration:8s}
+.rule{transform-origin:left;animation:grow .8s ease-out both}
+h1{animation:rise .8s .1s both}
+.hero h2{animation:rise .8s .3s both}
+.hero p{animation:rise .8s .45s both}
+.top{animation:rise .6s both}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.tenant.enter{animation:pop .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i) * 45ms)}
+.tenant.bump{animation:bump .35s ease}
+.pkg{transition:transform .15s,box-shadow .15s,background .2s}
+.pkg:hover{transform:translateY(-3px)}
+.btn{transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.msg.ok,.msg.err{animation:rise .4s both}
+.sum li{animation:rise .3s both}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-size:.8rem}
 .legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--cream)}
@@ -66,7 +106,7 @@ input:focus{outline:3px solid var(--yellow)}
 .msg.ok{display:block;background:var(--lime);color:#16213e}
 .msg.err{display:block;background:#ffd3d3;color:#5a1010}
 footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
-@media(max-width:720px){.row{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -83,9 +123,8 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
 
   <section class="card">
     <h3>Denah Tenant</h3>
-    <p class="sub">8 slot tersedia. Tenant yang sudah dibooking langsung berubah.</p>
-    <div class="entrance">PINTU MASUK · AREA SEMINAR</div>
-    <div class="row" id="row"></div>
+    <p class="sub">16 slot tersedia. Tenant yang sudah dibooking langsung berubah.</p>
+    <div class="u"><div class="col colL" id="colL"></div><div class="mid"></div><div class="col colR" id="colR"></div><div class="bot" id="bot"></div></div>
     <div class="legend">
       <span><i style="background:var(--lime)"></i>Tersedia</span>
       <span><i style="background:var(--yellow)"></i>Dipilih</span>
@@ -103,6 +142,12 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
       <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td>1.400 followers</td></tr>
       <tr><td>Rata-rata jangkauan per konten</td><td>3.000 viewers</td></tr>
     </table></div>
+  </section>
+
+  <section class="card">
+    <h3>Pilih Paket</h3>
+    <p class="sub">Berlaku untuk semua tenant yang kamu pilih</p>
+    <div class="pkgs" id="pkgs"></div>
   </section>
 
   <section class="card grid2">
@@ -129,8 +174,11 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
 </div>
 
 <script>
-const PRICE = 100000, KEY = "tenant-radyavera-v2";
-const icons = ["☕","🍜","🧁","👕","📚","🎨","💻","🌿"];
+const PACKAGES = {basic:{nama:"Tanpa Banner",harga:30000}, banner:{nama:"Dengan Banner",harga:50000}};
+let paket = "basic", animate = true, lastClicked = 0, shown = 0, raf = 0;
+const KEY = "tenant-radyavera-v4";
+const TOTAL = 16;
+const icons = ["☕","🍜","🧁","👕","📚","🎨","💻","🌿","🍰","🎧","📷","🧴","🍹","🛍️","🎮","🌸"];
 const initial = {};
 // Tempel URL Web App dari Google Apps Script di antara tanda kutip ini
 const API_URL = "https://script.google.com/macros/s/AKfycbx1I8QeHI4xyB2ojN2tagizrbDq01IGUxZXk_bwDPVFdk2d4wmBCR06or_olEGmXo04/exec";
@@ -145,21 +193,53 @@ const rp = n => "Rp " + n.toLocaleString("id-ID");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $ = id => document.getElementById(id);
 
+function tweenTotal(to){
+  cancelAnimationFrame(raf);
+  const from = shown, t0 = performance.now();
+  const step = t => {
+    const k = Math.min(1, (t - t0) / 350);
+    shown = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    $("total").textContent = rp(shown);
+    if(k < 1) raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function confetti(){
+  const colors = ["#a8e05f","#ff7aa8","#f7df5c","#7cc4ff","#ffffff"];
+  for(let i=0;i<46;i++){
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = (Math.random()*.4) + "s";
+    c.style.animationDuration = (1.4 + Math.random()*.8) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2600);
+  }
+}
 function render(){
-  const row = $("row"); row.innerHTML = "";
-  for(let i=1;i<=8;i++){
+  const colL = $("colL"), colR = $("colR"), bot = $("bot");
+  colL.innerHTML = colR.innerHTML = bot.innerHTML = "";
+  for(let i=1;i<=TOTAL;i++){
     const isBooked = booked[i] !== undefined;
     const b = document.createElement("button");
-    b.className = "tenant" + (isBooked ? " booked" : "") + (selected.has(i) ? " selected" : "");
+    b.className = "tenant" + (isBooked ? " booked" : "") + (selected.has(i) ? " selected" : "") + (i===8 ? " tilt-l" : i===9 ? " tilt-r" : "");
+    if(animate){ b.classList.add("enter"); b.style.setProperty("--i", i); }
+    if(i===lastClicked) b.classList.add("bump");
     b.disabled = isBooked;
     b.setAttribute("aria-label", "Tenant " + i + (isBooked ? ", sudah dibooking" : ", tersedia"));
     b.innerHTML = '<span class="ico">' + icons[i-1] + '</span><span class="no">T' + i + '</span><span class="st">' + (isBooked ? esc(booked[i]) : selected.has(i) ? "Dipilih" : "Kosong") + '</span>';
-    b.onclick = () => { selected.has(i) ? selected.delete(i) : selected.add(i); render(); };
-    row.appendChild(b);
+    b.onclick = () => { selected.has(i) ? selected.delete(i) : selected.add(i); lastClicked = i; render(); };
+    if(i<=7) colL.appendChild(b);
+    else if(i<=9) bot.appendChild(b);
+    else colR.insertBefore(b, colR.firstChild);
   }
   const list = [...selected].sort((a,b)=>a-b);
-  $("sum").innerHTML = list.length ? list.map(n => "<li><span>Tenant " + n + "</span><span>" + rp(PRICE) + "</span></li>").join("") : '<li class="empty">Belum ada tenant dipilih</li>';
-  $("total").textContent = rp(list.length * PRICE);
+  $("sum").innerHTML = list.length ? list.map(n => "<li><span>Tenant " + n + " · " + PACKAGES[paket].nama + "</span><span>" + rp(PACKAGES[paket].harga) + "</span></li>").join("") : '<li class="empty">Belum ada tenant dipilih</li>';
+  tweenTotal(list.length * PACKAGES[paket].harga);
+  $("pkgs").innerHTML = Object.entries(PACKAGES).map(([k,p]) => '<button type="button" class="pkg' + (k===paket ? ' on' : '') + '" data-k="' + k + '"><b>' + p.nama + '</b><span>' + rp(p.harga) + ' / tenant</span></button>').join("");
+  $("pkgs").querySelectorAll(".pkg").forEach(el => el.onclick = () => { paket = el.dataset.k; render(); });
+  animate = false; lastClicked = 0;
   $("go").disabled = !list.length;
 }
 function show(t, c){ const m = $("msg"); m.textContent = t; m.className = "msg " + c; }
@@ -171,7 +251,7 @@ $("go").onclick = async () => {
   if(API_URL){
     $("go").disabled = true; show("Memproses booking...", "ok");
     try{
-      const r = await fetch(API_URL, {method:"POST", body: JSON.stringify({tenants:list, nama, wa})});
+      const r = await fetch(API_URL, {method:"POST", body: JSON.stringify({tenants:list, nama, wa, paket:PACKAGES[paket].nama})});
       const d = await r.json();
       if(d.booked) booked = d.booked;
       if(!d.ok){
@@ -181,13 +261,13 @@ $("go").onclick = async () => {
         return;
       }
       selected.clear(); render();
-      show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok");
+      show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti();
     }catch(e){ render(); show("Koneksi bermasalah, coba lagi sebentar.", "err"); }
     return;
   }
   list.forEach(n => booked[n] = nama);
   save(); selected.clear(); render();
-  show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok");
+  show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti();
 };
 async function refresh(){
   try{
@@ -198,6 +278,11 @@ async function refresh(){
 $("reset").onclick = () => { booked = {...initial}; selected.clear(); save(); render(); show("Semua booking sudah direset.", "ok"); };
 if(API_URL){ $("reset").style.display = "none"; refresh(); setInterval(refresh, 15000); }
 render();
+const cards = document.querySelectorAll(".card");
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
+  cards.forEach(c => { c.classList.add("reveal"); io.observe(c); });
+}
 </script>
 </body>
 </html>
