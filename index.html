@@ -22,7 +22,7 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);line-hei
 .f1{width:150px;height:150px;left:-50px;top:30%;background:radial-gradient(circle,var(--pink),transparent 70%)}
 .f2{width:130px;height:130px;right:-40px;top:8%;background:radial-gradient(circle,var(--yellow),transparent 70%)}
 .f3{width:170px;height:170px;right:-60px;bottom:6%;background:radial-gradient(circle,var(--lime),transparent 70%)}
-.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:20px 16px 56px}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:20px 16px 120px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;border-left:3px solid var(--line);padding-left:8px;line-height:1.3}
 .hero{padding:44px 0 18px}
 .rule{width:140px;height:2px;background:var(--line);margin:0 0 14px}
@@ -67,7 +67,7 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.
 .flower{animation:float 7s ease-in-out infinite}
 .f2{animation-delay:-2.5s;animation-duration:9s}.f3{animation-delay:-4s;animation-duration:8s}
 .rule{transform-origin:left;animation:grow .8s ease-out both}
-h1{animation:rise .8s .1s both}
+h1{animation:none}
 .hero h2{animation:rise .8s .3s both}
 .hero p{animation:rise .8s .45s both}
 .top{animation:rise .6s both}
@@ -83,6 +83,25 @@ h1{animation:rise .8s .1s both}
 .sum li{animation:rise .3s both}
 .confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
+html{scroll-behavior:smooth}
+.ch{display:inline-block;animation:rise .6s both;animation-delay:var(--d);transition:transform .2s,color .2s;cursor:default}
+.ch:hover{transform:translateY(-10px) rotate(-7deg);color:var(--pink)}
+.cta{display:inline-block;margin-top:20px;padding:12px 26px;border:1.5px solid var(--line);border-radius:99px;background:var(--pink);color:#16213e;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--line);animation:rise .8s .6s both,nudge 2s 1.6s ease-in-out infinite;transition:box-shadow .15s}
+.cta:hover{box-shadow:0 7px 0 var(--line)}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:0 5px}}
+.avail{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:.8rem;font-weight:700}
+.bar{flex:1;height:12px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--cream)}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .7s cubic-bezier(.3,1.2,.5,1)}
+.tenant{position:relative}
+.tenant.shake{animation:shake .3s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;z-index:60;pointer-events:none;animation:spark .65s ease-out forwards}
+@keyframes spark{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:70;transition:translate .3s,opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{translate:-50% 0;opacity:1}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 140%;display:flex;align-items:center;gap:14px;background:var(--cream);border:1.5px solid var(--line);border-radius:99px;padding:8px 8px 8px 20px;box-shadow:0 6px 0 var(--line);z-index:40;transition:translate .4s cubic-bezier(.3,1.4,.5,1);font-size:.88rem;font-weight:700;white-space:nowrap}
+.dock.on{translate:-50% 0}
+.dock button{border:1.5px solid var(--line);border-radius:99px;background:var(--lime);color:#16213e;font:700 .85rem var(--body);padding:9px 16px;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-size:.8rem}
 .legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--cream)}
@@ -119,11 +138,13 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
     <h1>Open Tenant<br>Radyavera</h1>
     <h2>Accounting Festival 2026 · Seminar Nasional</h2>
     <p>Pilih booth kamu seperti pilih kursi bioskop. Klik nomor tenant yang masih hijau, isi data, lalu booking.</p>
+    <a class="cta" href="#denah">Pilih Tenant ↓</a>
   </header>
 
-  <section class="card">
+  <section class="card" id="denah">
     <h3>Denah Tenant</h3>
     <p class="sub">16 slot tersedia. Tenant yang sudah dibooking langsung berubah.</p>
+    <div class="avail"><div class="bar"><i id="barfill"></i></div><span id="availtxt"></span></div>
     <div class="u"><div class="col colL" id="colL"></div><div class="mid"></div><div class="col colR" id="colR"></div><div class="bot" id="bot"></div></div>
     <div class="legend">
       <span><i style="background:var(--lime)"></i>Tersedia</span>
@@ -137,10 +158,10 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
     <p class="sub">Data dari proposal ACCFEST 2026</p>
     <div class="scroll"><table>
       <tr><th>Keterangan</th><th>Estimasi</th></tr>
-      <tr><td>Total peserta seluruh rangkaian</td><td>400 orang</td></tr>
-      <tr><td>Peserta Seminar</td><td>150 – 200 orang</td></tr>
-      <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td>1.400 followers</td></tr>
-      <tr><td>Rata-rata jangkauan per konten</td><td>3.000 viewers</td></tr>
+      <tr><td>Total peserta seluruh rangkaian</td><td><b class="cnt" data-to="400">400</b> orang</td></tr>
+      <tr><td>Peserta Seminar</td><td><b class="cnt" data-to="150">150</b> – <b class="cnt" data-to="200">200</b> orang</td></tr>
+      <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td><b class="cnt" data-to="1400">1.400</b> followers</td></tr>
+      <tr><td>Rata-rata jangkauan per konten</td><td><b class="cnt" data-to="3000">3.000</b> viewers</td></tr>
     </table></div>
   </section>
 
@@ -150,7 +171,7 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
     <div class="pkgs" id="pkgs"></div>
   </section>
 
-  <section class="card grid2">
+  <section class="card grid2" id="form">
     <div>
       <h3>Ringkasan</h3>
       <p class="sub">Tenant yang kamu pilih</p>
@@ -172,6 +193,9 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
 
   <footer>Instagram @accfestikopin · @himakaikopin_<br>Fakultas Ekonomi dan Bisnis, Ikopin University</footer>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="dock" id="dock"><span id="dockt"></span><button type="button" id="dockbtn">Isi data ↓</button></div>
 
 <script>
 const PACKAGES = {basic:{nama:"Tanpa Banner",harga:30000}, banner:{nama:"Dengan Banner",harga:50000}};
@@ -204,6 +228,18 @@ function tweenTotal(to){
   };
   raf = requestAnimationFrame(step);
 }
+let toastT;
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); }
+function burst(el){
+  const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for(let k=0;k<10;k++){
+    const p = document.createElement("span"), a = k/10*Math.PI*2, d = 34 + Math.random()*26;
+    p.className = "spark"; p.style.left = cx + "px"; p.style.top = cy + "px";
+    p.style.setProperty("--dx", Math.cos(a)*d + "px"); p.style.setProperty("--dy", Math.sin(a)*d + "px");
+    p.style.background = ["#f7df5c","#ff7aa8","#a8e05f"][k%3];
+    document.body.appendChild(p); setTimeout(() => p.remove(), 700);
+  }
+}
 function confetti(){
   const colors = ["#a8e05f","#ff7aa8","#f7df5c","#7cc4ff","#ffffff"];
   for(let i=0;i<46;i++){
@@ -226,10 +262,15 @@ function render(){
     b.className = "tenant" + (isBooked ? " booked" : "") + (selected.has(i) ? " selected" : "") + (i===8 ? " tilt-l" : i===9 ? " tilt-r" : "");
     if(animate){ b.classList.add("enter"); b.style.setProperty("--i", i); }
     if(i===lastClicked) b.classList.add("bump");
-    b.disabled = isBooked;
+    if(isBooked) b.setAttribute("aria-disabled","true");
+    b.title = isBooked ? "Dibooking oleh " + booked[i] : "Klik untuk memilih T" + i;
     b.setAttribute("aria-label", "Tenant " + i + (isBooked ? ", sudah dibooking" : ", tersedia"));
     b.innerHTML = '<span class="ico">' + icons[i-1] + '</span><span class="no">T' + i + '</span><span class="st">' + (isBooked ? esc(booked[i]) : selected.has(i) ? "Dipilih" : "Kosong") + '</span>';
-    b.onclick = () => { selected.has(i) ? selected.delete(i) : selected.add(i); lastClicked = i; render(); };
+    b.onclick = () => {
+      if(isBooked){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); toast("Tenant " + i + " sudah dibooking oleh " + booked[i]); return; }
+      if(selected.has(i)) selected.delete(i); else { selected.add(i); burst(b); }
+      lastClicked = i; render();
+    };
     if(i<=7) colL.appendChild(b);
     else if(i<=9) bot.appendChild(b);
     else colR.insertBefore(b, colR.firstChild);
@@ -239,6 +280,11 @@ function render(){
   tweenTotal(list.length * PACKAGES[paket].harga);
   $("pkgs").innerHTML = Object.entries(PACKAGES).map(([k,p]) => '<button type="button" class="pkg' + (k===paket ? ' on' : '') + '" data-k="' + k + '"><b>' + p.nama + '</b><span>' + rp(p.harga) + ' / tenant</span></button>').join("");
   $("pkgs").querySelectorAll(".pkg").forEach(el => el.onclick = () => { paket = el.dataset.k; render(); });
+  const nb = Object.keys(booked).length;
+  $("barfill").style.width = (nb / TOTAL * 100) + "%";
+  $("availtxt").textContent = (TOTAL - nb) + " dari " + TOTAL + " tenant tersedia";
+  $("dock").classList.toggle("on", list.length > 0);
+  $("dockt").textContent = list.length + " tenant · " + rp(list.length * PACKAGES[paket].harga);
   animate = false; lastClicked = 0;
   $("go").disabled = !list.length;
 }
@@ -282,6 +328,33 @@ const cards = document.querySelectorAll(".card");
 if("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
   cards.forEach(c => { c.classList.add("reveal"); io.observe(c); });
+}
+// judul huruf per huruf (bisa dihover)
+const h1 = document.querySelector("h1");
+h1.setAttribute("aria-label", "Open Tenant Radyavera");
+h1.innerHTML = ["Open Tenant","Radyavera"].map(w => [...w].map((ch,i) => ch === " " ? " " : '<span class="ch" aria-hidden="true" style="--d:' + (i*45) + 'ms">' + ch + '</span>').join("")).join("<br>");
+
+// tombol dock
+$("dockbtn").onclick = () => $("form").scrollIntoView({behavior:"smooth"});
+
+// angka naik saat tabel terlihat
+function countUp(el){
+  const to = +el.dataset.to, t0 = performance.now();
+  const step = t => { const k = Math.min(1,(t-t0)/1200); el.textContent = Math.round(to*(1-Math.pow(1-k,3))).toLocaleString("id-ID"); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+if("IntersectionObserver" in window){
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.querySelectorAll(".cnt").forEach(countUp); io2.unobserve(e.target); } }), {threshold:.4});
+  const tb = document.querySelector("table"); if(tb) io2.observe(tb);
+}
+
+// bunga ikut bergerak mengikuti kursor
+if(window.matchMedia("(hover:hover)").matches && !window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const fl = [...document.querySelectorAll(".flower")];
+  addEventListener("mousemove", e => {
+    const x = e.clientX/innerWidth - .5, y = e.clientY/innerHeight - .5;
+    fl.forEach((el,i) => { const d = (i+1)*28; el.style.translate = (-x*d) + "px " + (-y*d) + "px"; });
+  });
 }
 </script>
 </body>
