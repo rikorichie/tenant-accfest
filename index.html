@@ -133,6 +133,8 @@ html{scroll-behavior:smooth}
 .modal.on .check path{animation:draw .4s .65s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#loader,#cur{display:none}.check circle,.check path{stroke-dashoffset:0}}
+.mou{display:block;text-align:center;text-decoration:none}
+.mou2{display:inline-block}
 .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-size:.8rem}
 .legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--cream)}
@@ -200,7 +202,8 @@ requestAnimationFrame(f);l.onclick=out;})();
     <p class="sub">Data dari proposal ACCFEST 2026</p>
     <div class="scroll"><table>
       <tr><th>Keterangan</th><th>Estimasi</th></tr>
-      <tr><td>Peserta Seminar</td><td><b class="cnt" data-to="150">150</b> – <b class="cnt" data-to="285">285</b> orang</td></tr>
+      <tr><td>Total peserta seluruh rangkaian</td><td><b class="cnt" data-to="400">400</b> orang</td></tr>
+      <tr><td>Peserta Seminar</td><td><b class="cnt" data-to="150">150</b> – <b class="cnt" data-to="200">200</b> orang</td></tr>
       <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td><b class="cnt" data-to="1400">1.400</b> followers</td></tr>
       <tr><td>Rata-rata jangkauan per konten</td><td><b class="cnt" data-to="3000">3.000</b> viewers</td></tr>
     </table></div>
@@ -228,6 +231,7 @@ requestAnimationFrame(f);l.onclick=out;})();
       <input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx">
       <button class="btn" id="go" disabled>Booking Sekarang</button>
       <div class="msg" id="msg"></div>
+      <a class="link" id="moulink" href="https://docs.google.com/document/d/1GfLhzKVi4M-XL6L0uwmkHZlu5QwB783pTUahEkzUI7g/edit?usp=sharing" target="_blank" rel="noopener" style="display:none">📄 Buka dokumen MOU</a>
       <button class="link" id="reset">Reset semua booking</button>
     </div>
   </section>
@@ -237,7 +241,10 @@ requestAnimationFrame(f);l.onclick=out;})();
 
 <div class="modal" id="modal"><div class="mbox" role="dialog" aria-label="Booking berhasil">
   <svg class="check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
-  <h3>Booking Berhasil!</h3><p id="mtxt"></p><button class="btn" id="mclose" type="button">Tutup</button>
+  <h3>Booking Berhasil!</h3><p id="mtxt"></p>
+  <p style="margin-top:12px"><b>Langkah berikutnya:</b> baca dokumen MOU di bawah ini.</p>
+  <a class="btn mou" href="https://docs.google.com/document/d/1GfLhzKVi4M-XL6L0uwmkHZlu5QwB783pTUahEkzUI7g/edit?usp=sharing" target="_blank" rel="noopener">📄 Buka Dokumen MOU</a>
+  <a class="link mou2" href="https://docs.google.com/document/d/1GfLhzKVi4M-XL6L0uwmkHZlu5QwB783pTUahEkzUI7g/export?format=pdf" target="_blank" rel="noopener">atau unduh sebagai PDF</a><br><button class="btn" id="mclose" type="button">Tutup</button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="dock" id="dock"><span id="dockt"></span><button type="button" id="dockbtn">Isi data ↓</button></div>
@@ -289,6 +296,7 @@ function successCard(list, nama){
   const m = $("modal");
   $("mtxt").innerHTML = "Tenant <b>" + list.map(n => "T" + n).join(", ") + "</b> atas nama <b>" + esc(nama) + "</b><br>" + PACKAGES[paket].nama + " · " + rp(list.length * PACKAGES[paket].harga);
   m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
+  $("moulink").style.display = "inline-block";
 }
 function confetti(){
   const colors = ["#a8e05f","#ff7aa8","#f7df5c","#7cc4ff","#ffffff"];
@@ -428,7 +436,7 @@ $("theme").onclick = e => {
 };
 
 // teks mengetik
-const phrases = ["Jangkau 285 peserta dalam satu acara", "Dilihat 3.000 viewers per konten", "Tampil bareng 1.400 followers"];
+const phrases = ["Jangkau 400 peserta dalam satu acara", "Dilihat 3.000 viewers per konten", "Tampil bareng 1.400 followers"];
 let pi = 0, ci = 0, del = false;
 (function typing(){
   const p = phrases[pi];
@@ -517,3 +525,4 @@ if(fine && !reduce){
 </script>
 </body>
 </html>
+
