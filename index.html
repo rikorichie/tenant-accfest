@@ -66,11 +66,11 @@ h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 .flower{animation:float 7s ease-in-out infinite}
 .f2{animation-delay:-2.5s;animation-duration:9s}.f3{animation-delay:-4s;animation-duration:8s}
-.rule{transform-origin:left;animation:grow .8s ease-out both}
+.rule{transform-origin:left;animation:grow .8s 1.4s ease-out both}
 h1{animation:none}
-.hero h2{animation:rise .8s .3s both}
-.hero p{animation:rise .8s .45s both}
-.top{animation:rise .6s both}
+.hero h2{animation:rise .8s 1.7s both}
+.hero p{animation:rise .8s 1.85s both}
+.top{animation:rise .6s 1.4s both}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 .tenant.enter{animation:pop .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i) * 45ms)}
@@ -84,9 +84,9 @@ h1{animation:none}
 .confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 html{scroll-behavior:smooth}
-.ch{display:inline-block;animation:rise .6s both;animation-delay:var(--d);transition:transform .2s,color .2s;cursor:default}
+.ch{display:inline-block;animation:rise .6s both;animation-delay:calc(1.4s + var(--d));transition:transform .2s,color .2s;cursor:default}
 .ch:hover{transform:translateY(-10px) rotate(-7deg);color:var(--pink)}
-.cta{display:inline-block;margin-top:20px;padding:12px 26px;border:1.5px solid var(--line);border-radius:99px;background:var(--pink);color:#16213e;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--line);animation:rise .8s .6s both,nudge 2s 1.6s ease-in-out infinite;transition:box-shadow .15s}
+.cta{display:inline-block;margin-top:20px;padding:12px 26px;border:1.5px solid var(--line);border-radius:99px;background:var(--pink);color:#16213e;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--line);animation:rise .8s 2.2s both,nudge 2s 3.2s ease-in-out infinite;transition:box-shadow .15s}
 .cta:hover{box-shadow:0 7px 0 var(--line)}
 @keyframes nudge{0%,100%{translate:0 0}50%{translate:0 5px}}
 .avail{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:.8rem;font-weight:700}
@@ -102,6 +102,37 @@ html{scroll-behavior:smooth}
 .dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 140%;display:flex;align-items:center;gap:14px;background:var(--cream);border:1.5px solid var(--line);border-radius:99px;padding:8px 8px 8px 20px;box-shadow:0 6px 0 var(--line);z-index:40;transition:translate .4s cubic-bezier(.3,1.4,.5,1);font-size:.88rem;font-weight:700;white-space:nowrap}
 .dock.on{translate:-50% 0}
 .dock button{border:1.5px solid var(--line);border-radius:99px;background:var(--lime);color:#16213e;font:700 .85rem var(--body);padding:9px 16px;cursor:pointer}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,var(--sky1),var(--sky2));transition:translate .8s cubic-bezier(.77,0,.18,1);animation:loaderout .01s 4.5s forwards;cursor:pointer}
+#loader.done{translate:0 -100%}
+@keyframes loaderout{to{visibility:hidden}}
+.lt{font-family:var(--disp);font-size:clamp(2.6rem,12vw,5rem);letter-spacing:.08em;line-height:1}
+.lp{width:min(260px,70vw);height:8px;border:1.5px solid var(--line);border-radius:99px;overflow:hidden}
+.lp i{display:block;height:100%;width:0;background:var(--pink)}
+#lnum{font-weight:700;font-size:.85rem}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:4px;z-index:80;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--lime));transform-origin:left;scale:0 1}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;z-index:90;pointer-events:none;transition:width .2s,height .2s,background .2s}
+#cur.big{width:58px;height:58px;background:rgba(255,122,168,.35)}
+.hero p.type{color:var(--ink);font-weight:700;margin-top:14px;min-height:1.6em}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ink);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.reveal.in.tilting{transition:transform .15s ease-out}
+.tenant{transition:transform .15s,background .2s,box-shadow .2s,scale .12s}
+.theme{border:1.5px solid var(--line);background:var(--cream);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;flex:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+.modal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,14,40,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--cream);border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;text-align:center;max-width:360px;width:100%;scale:.7;transition:scale .45s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 0 var(--line)}
+.modal.on .mbox{scale:1}
+.mbox p{margin:6px 0 0;font-size:.92rem}
+.check{width:84px;height:84px;margin:0 auto 6px;display:block;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.check circle{stroke:var(--lime);stroke-dasharray:151;stroke-dashoffset:151}
+.check path{stroke:var(--ink);stroke-dasharray:40;stroke-dashoffset:40}
+.modal.on .check circle{animation:draw .6s .15s ease forwards}
+.modal.on .check path{animation:draw .4s .65s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#loader,#cur{display:none}.check circle,.check path{stroke-dashoffset:0}}
 .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:18px;font-size:.8rem}
 .legend i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:.85rem;background:var(--cream)}
@@ -129,15 +160,26 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div>
+<div id="loader"><div class="lt">ACCFEST</div><div class="lp"><i id="lbar"></i></div><div id="lnum">0%</div></div>
+<script>
+(function(){var l=document.getElementById("loader");if(!l)return;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){l.remove();return;}
+var b=document.getElementById("lbar"),n=document.getElementById("lnum"),t0=performance.now();
+function out(){l.classList.add("done");setTimeout(function(){l.remove()},900);}
+function f(t){var k=Math.min(1,(t-t0)/1300);b.style.width=k*100+"%";n.textContent=Math.round(k*100)+"%";if(k<1)requestAnimationFrame(f);else out();}
+requestAnimationFrame(f);l.onclick=out;})();
+</script>
+<div id="prog"></div><div id="cur"></div>
+<div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><canvas id="petals"></canvas>
 <div class="wrap">
-  <div class="top"><span>Himpunan Mahasiswa S1 Akuntansi<br>Ikopin University</span></div>
+  <div class="top"><span>Himpunan Mahasiswa S1 Akuntansi<br>Ikopin University</span><button class="theme" id="theme" type="button" aria-label="Ganti tema terang atau gelap">🌙</button></div>
 
   <header class="hero">
     <div class="rule"></div>
     <h1>Open Tenant<br>Radyavera</h1>
     <h2>Accounting Festival 2026 · Seminar Nasional</h2>
     <p>Pilih booth kamu seperti pilih kursi bioskop. Klik nomor tenant yang masih hijau, isi data, lalu booking.</p>
+    <p class="type"><span id="tw"></span><i class="caret"></i></p>
     <a class="cta" href="#denah">Pilih Tenant ↓</a>
   </header>
 
@@ -158,7 +200,7 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
     <p class="sub">Data dari proposal ACCFEST 2026</p>
     <div class="scroll"><table>
       <tr><th>Keterangan</th><th>Estimasi</th></tr>
-      <tr><td>Total peserta rangkaian Seminar</td><td><b class="cnt" data-to="285">285</b> orang</td></tr>
+      <tr><td>Total peserta seluruh rangkaian</td><td><b class="cnt" data-to="285">285</b> orang</td></tr>
       <tr><td>Peserta Seminar</td><td><b class="cnt" data-to="150">150</b> – <b class="cnt" data-to="200">200</b> orang</td></tr>
       <tr><td>Follower Instagram ACCFEST &amp; HIMAKA</td><td><b class="cnt" data-to="1400">1.400</b> followers</td></tr>
       <tr><td>Rata-rata jangkauan per konten</td><td><b class="cnt" data-to="3000">3.000</b> viewers</td></tr>
@@ -194,6 +236,10 @@ footer{margin-top:30px;text-align:center;font-size:.78rem;color:var(--muted)}
   <footer>Instagram @accfestikopin · @himakaikopin_<br>Fakultas Ekonomi dan Bisnis, Ikopin University</footer>
 </div>
 
+<div class="modal" id="modal"><div class="mbox" role="dialog" aria-label="Booking berhasil">
+  <svg class="check" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
+  <h3>Booking Berhasil!</h3><p id="mtxt"></p><button class="btn" id="mclose" type="button">Tutup</button>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="dock" id="dock"><span id="dockt"></span><button type="button" id="dockbtn">Isi data ↓</button></div>
 
@@ -239,6 +285,11 @@ function burst(el){
     p.style.background = ["#f7df5c","#ff7aa8","#a8e05f"][k%3];
     document.body.appendChild(p); setTimeout(() => p.remove(), 700);
   }
+}
+function successCard(list, nama){
+  const m = $("modal");
+  $("mtxt").innerHTML = "Tenant <b>" + list.map(n => "T" + n).join(", ") + "</b> atas nama <b>" + esc(nama) + "</b><br>" + PACKAGES[paket].nama + " · " + rp(list.length * PACKAGES[paket].harga);
+  m.classList.remove("on"); void m.offsetWidth; m.classList.add("on");
 }
 function confetti(){
   const colors = ["#a8e05f","#ff7aa8","#f7df5c","#7cc4ff","#ffffff"];
@@ -307,13 +358,13 @@ $("go").onclick = async () => {
         return;
       }
       selected.clear(); render();
-      show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti();
+      show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti(); successCard(list, nama);
     }catch(e){ render(); show("Koneksi bermasalah, coba lagi sebentar.", "err"); }
     return;
   }
   list.forEach(n => booked[n] = nama);
   save(); selected.clear(); render();
-  show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti();
+  show("Berhasil! Tenant " + list.join(", ") + " atas nama " + nama + " sudah dibooking.", "ok"); confetti(); successCard(list, nama);
 };
 async function refresh(){
   try{
@@ -356,6 +407,114 @@ if(window.matchMedia("(hover:hover)").matches && !window.matchMedia("(prefers-re
     fl.forEach((el,i) => { const d = (i+1)*28; el.style.translate = (-x*d) + "px " + (-y*d) + "px"; });
   });
 }
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches, reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// modal
+const closeModal = () => $("modal").classList.remove("on");
+$("mclose").onclick = closeModal;
+$("modal").onclick = e => { if(e.target.id === "modal") closeModal(); };
+addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+
+// ganti tema dengan efek lingkaran
+const rootEl = document.documentElement;
+const isDark = () => rootEl.dataset.theme ? rootEl.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+const applyTheme = d => { rootEl.dataset.theme = d ? "dark" : "light"; $("theme").textContent = d ? "☀️" : "🌙"; };
+$("theme").textContent = isDark() ? "☀️" : "🌙";
+$("theme").onclick = e => {
+  const d = !isDark();
+  if(!document.startViewTransition || reduce){ applyTheme(d); return; }
+  const x = e.clientX, y = e.clientY, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const vt = document.startViewTransition(() => applyTheme(d));
+  vt.ready.then(() => rootEl.animate({clipPath:["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"]}, {duration:650, easing:"ease-in-out", pseudoElement:"::view-transition-new(root)"}));
+};
+
+// teks mengetik
+const phrases = ["Jangkau 285 peserta dalam satu acara", "Dilihat 3.000 viewers per konten", "Tampil bareng 1.400 followers"];
+let pi = 0, ci = 0, del = false;
+(function typing(){
+  const p = phrases[pi];
+  if(reduce){ $("tw").textContent = p; return; }
+  ci += del ? -1 : 1; $("tw").textContent = p.slice(0, ci);
+  let d = del ? 28 : 55;
+  if(!del && ci === p.length){ del = true; d = 1600; }
+  else if(del && ci === 0){ del = false; pi = (pi + 1) % phrases.length; d = 350; }
+  setTimeout(typing, d);
+})();
+
+// judul kartu "terdekripsi"
+const CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*";
+function scramble(el){
+  const t = el.dataset.t || (el.dataset.t = el.textContent); let f = 0;
+  const id = setInterval(() => {
+    f++; el.textContent = [...t].map((c,i) => c === " " ? " " : (i < f/2 ? c : CH[Math.random()*CH.length|0])).join("");
+    if(f/2 >= t.length){ clearInterval(id); el.textContent = t; }
+  }, 32);
+}
+if(!reduce && "IntersectionObserver" in window){
+  const io3 = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ scramble(e.target); io3.unobserve(e.target); } }), {threshold:.6});
+  document.querySelectorAll(".card h3").forEach(h => io3.observe(h));
+}
+
+// progress scroll + parallax hero
+const progEl = $("prog"), heroEl = document.querySelector(".hero");
+addEventListener("scroll", () => {
+  const y = scrollY, m = rootEl.scrollHeight - innerHeight;
+  progEl.style.scale = (m > 0 ? y / m : 0) + " 1";
+  if(!reduce){ heroEl.style.translate = "0 " + (y*.25) + "px"; heroEl.style.opacity = Math.max(0, 1 - y/650); }
+}, {passive:true});
+
+// kelopak bunga di canvas (menghindari kursor)
+if(!reduce){
+  const cv = $("petals"), g = cv.getContext("2d"), cols = ["#ff7aa8","#f7df5c","#a8e05f","#ffffff"], ps = [];
+  let W, H, mx = -999, my = -999;
+  const fit = () => { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; g.setTransform(d,0,0,d,0,0); };
+  fit(); addEventListener("resize", fit);
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; });
+  for(let i=0;i<(innerWidth < 700 ? 18 : 38);i++) ps.push({x:Math.random()*W, y:Math.random()*H, r:5+Math.random()*9, vy:.3+Math.random()*.8, vx:0, ph:Math.random()*6.28, rot:Math.random()*6.28, vr:(Math.random()-.5)*.04, c:cols[i%4]});
+  (function draw(){
+    g.clearRect(0,0,W,H);
+    ps.forEach(p => {
+      p.ph += .012;
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+      if(d > 0 && d < 110) p.vx += dx / d * .6;
+      p.vx *= .95; p.x += Math.sin(p.ph)*.5 + p.vx; p.y += p.vy; p.rot += p.vr;
+      if(p.y > H + 20){ p.y = -20; p.x = Math.random()*W; }
+      if(p.x < -20) p.x = W + 20; if(p.x > W + 20) p.x = -20;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = .55; g.fillStyle = p.c;
+      g.beginPath(); g.ellipse(0,0,p.r,p.r*.55,0,0,6.283); g.fill(); g.restore();
+    });
+    requestAnimationFrame(draw);
+  })();
+} else $("petals").remove();
+
+// khusus desktop: kursor cincin, tilt kartu, tombol magnet, booth membesar saat didekati
+if(fine && !reduce){
+  const cur = $("cur"); let cx = -100, cy = -100, tx = -100, ty = -100;
+  addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; cur.classList.toggle("big", !!e.target.closest("a,button,.tenant,.pkg,input")); });
+  (function follow(){ cx += (tx-cx)*.18; cy += (ty-cy)*.18; cur.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)"; requestAnimationFrame(follow); })();
+
+  document.querySelectorAll(".card").forEach(c => {
+    c.addEventListener("mousemove", e => {
+      if(!c.classList.contains("in")) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+      c.classList.add("tilting"); c.style.transform = "perspective(1000px) rotateX(" + (-y*3) + "deg) rotateY(" + (x*3) + "deg)";
+    });
+    c.addEventListener("mouseleave", () => { c.classList.remove("tilting"); c.style.transform = ""; });
+  });
+
+  const mags = [...document.querySelectorAll(".btn,.dock button")];
+  addEventListener("mousemove", e => mags.forEach(m => {
+    const r = m.getBoundingClientRect(), dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+    m.style.translate = Math.hypot(dx,dy) < 90 ? (dx*.25) + "px " + (dy*.25) + "px" : "";
+  }));
+
+  const u = document.querySelector(".u");
+  u.addEventListener("mousemove", e => u.querySelectorAll(".tenant").forEach(t => {
+    const r = t.getBoundingClientRect(), d = Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2));
+    t.style.scale = 1 + Math.max(0, 1 - d/130)*.2;
+  }));
+  u.addEventListener("mouseleave", () => u.querySelectorAll(".tenant").forEach(t => t.style.scale = ""));
+} else $("cur").remove();
 </script>
 </body>
 </html>
